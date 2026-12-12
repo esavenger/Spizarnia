@@ -1,0 +1,6 @@
+.container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+.form { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+.form input { flex: 1; padding: 0.5rem; }
+.cabinet-list { display: grid; gap: 1rem; }
+.cabinet-card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+.delete { background: #ff4d4d; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; }

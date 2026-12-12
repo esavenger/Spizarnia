@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Spiżarnia – szafki</h2>
+
+  <!-- Formularz dodawania szafki -->
+  <form [formGroup]="cabinetForm" (ngSubmit)="addCabinet()" class="form">
+    <input formControlName="name" placeholder="Nazwa szafki (np. Szafka 1)">
+    <button type="submit" [disabled]="cabinetForm.invalid">Dodaj szafkę</button>
+  </form>
+
+  <!-- Lista szafek -->
+  <div class="cabinet-list">
+    @for (cabinet of cabinets; track cabinet.id) {
+      <div class="cabinet-card">
+        <h3>{{ cabinet.name }}</h3>
+        <p>Produktów: {{ cabinet.products.length }}</p>
+        <a [routerLink]="['/cabinet', cabinet.id]">Otwórz</a>
+        <button (click)="deleteCabinet(cabinet.id)" class="delete">Usuń</button>
+      </div>
+    } @empty {
+      <p>Brak szafek. Dodaj pierwszą!</p>
+    }
+  </div>
+</div>

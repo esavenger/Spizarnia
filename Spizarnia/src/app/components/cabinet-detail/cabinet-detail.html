@@ -1,0 +1,40 @@
+@if (cabinet) {
+  <div class="container">
+    <a routerLink="/">← Powrót do szafek</a>
+    <h2>{{ cabinet.name }}</h2>
+
+    <!-- Formularz dodawania produktu -->
+    <h3>Dodaj produkt</h3>
+    <form [formGroup]="productForm" (ngSubmit)="addProduct()" class="form">
+      <input formControlName="name" placeholder="Nazwa produktu">
+      <input type="date" formControlName="expirationDate">
+      <input type="number" formControlName="capacity" placeholder="Pojemność (ml/g)">
+      <input type="number" formControlName="quantity" placeholder="Ilość">
+      <input formControlName="type" placeholder="Typ (słoik, konserwa...)">
+      <button type="submit" [disabled]="productForm.invalid">Dodaj</button>
+    </form>
+
+    <!-- Lista produktów -->
+    <div class="products">
+      @for (product of cabinet.products; track product.id) {
+        <div class="product" [class.expired]="isExpired(product.expirationDate)">
+          <div>
+            <strong>{{ product.name }}</strong>
+            <span *ngIf="product.type"> ({{ product.type }})</span><br>
+            Termin: {{ product.expirationDate }} |
+            Pojemność: {{ product.capacity }} |
+            Ilość: {{ product.quantity }}
+            @if (isExpired(product.expirationDate)) {
+              <span class="badge">PO TERMINIE!</span>
+            }
+          </div>
+          <button (click)="deleteProduct(product.id)" class="delete">Usuń</button>
+        </div>
+      } @empty {
+        <p>Brak produktów w tej szafce.</p>
+      }
+    </div>
+  </div>
+} @else {
+  <p>Nie znaleziono szafki.</p>
+}
